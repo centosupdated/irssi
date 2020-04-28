@@ -3,7 +3,7 @@
 Summary:	Modular text mode IRC client with Perl scripting
 Name:		irssi
 Version:	1.1.1
-Release:	2%{?dist}
+Release:	3%{?dist}
 
 License:	GPLv2+
 Group:		Applications/Communications
@@ -15,6 +15,7 @@ BuildRequires:	pkgconfig glib2-devel perl-devel perl-generators perl(ExtUtils::E
 BuildRequires:	autoconf automake libtool
 Requires:	perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 Patch0:		irssi-1.1.1-coverity-scan-fix.patch
+Patch1:		irssi-1.1.1-CVE-2019-13045.patch
 
 %package devel
 Summary:	Development package for irssi
@@ -37,6 +38,7 @@ being maintained.
 %prep
 %setup -q
 %patch0 -p1 -b .coverity-scan-fix
+%patch1 -p1 -b .CVE-2019-13045
 
 %build
 autoreconf -i
@@ -85,6 +87,10 @@ chmod -R u+w $RPM_BUILD_ROOT%{perl_vendorarch}
 
 
 %changelog
+* Fri Nov  1 2019 Jaroslav Škarvada <jskarvad@redhat.com> - 1.1.1-3
+- Fixed use after free when sending SASL login to server
+  Resolves: CVE-2019-13045
+
 * Thu Dec  6 2018 Jaroslav Škarvada <jskarvad@redhat.com> - 1.1.1-2
 - Fixed issue found by coverity scan
   Resolves: rhbz#1602558
